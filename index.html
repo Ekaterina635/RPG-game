@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Текстовая RPG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="game">
+    <h1 class="title">Текстовая RPG Игра</h1>
+
+    <div class="top">
+      <div class="panel stats" id="stats">
+        <h2>Персонаж</h2>
+        <ul>
+          <li><span>Имя:</span> <strong id="p-name"></strong></li>
+          <li><span>Здоровье:</span> <strong id="p-hp"></strong></li>
+          <li><span>Сила:</span> <strong id="p-str"></strong></li>
+          <li><span>Защита:</span> <strong id="p-def"></strong></li>
+          <li><span>Уровень:</span> <strong id="p-lvl"></strong></li>
+          <li><span>Опыт:</span> <strong id="p-exp"></strong></li>
+          <li class="inventory">
+            <span>Инвентарь:</span>
+            <div id="inventory"></div>
+            <div class="inventory-row">
+              <select id="itemSelect"></select>
+              <button id="useItemBtn" class="btn btn-green">Использовать</button>
+            </div>
+          </li>
+        </ul>
+    </div>
+      <div class="panel actions">
+        <h2>Действия</h2>
+        <div class="actions-col">
+          <button id="attackBtn" class="btn btn-red" disabled>Атаковать</button>
+          <button id="defendBtn" class="btn btn-amber" disabled>Защищаться</button>
+          <button id="resetBtn" class="btn btn-gray">Сброс</button>
+        </div>
+
+        <div class="enemy" id="enemyBox" hidden>
+          <h3>Противник</h3>
+          <p id="enemyName">—</p>
+          <p>Здоровье: <span id="enemyHp">—</span></p>
+          <p>Сила: <span id="enemyStr">—</span> | Защита: <span id="enemyDef">—</span></p>
+        </div>
+    </div>
+    </div>
+    <div class="panel locations">
+      <div class="loc-header">
+        Текущая локация: <span id="location" class="loc-name">Деревня</span>
+      </div>
+      <div class="loc-buttons">
+        <button data-loc="Лес" class="btn btn-outline">Идти в лес</button>
+        <button data-loc="Подземелье" class="btn btn-outline">Идти в подземелье</button>
+        <button data-loc="Деревня" class="btn btn-outline">Вернуться в деревню</button>
+      </div>
+    </div>
+    <div class="panel log">
+      <h2>Журнал событий</h2>
+      <div id="logBox" class="log-box"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
